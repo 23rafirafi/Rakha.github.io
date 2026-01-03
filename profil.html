@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Portfolio</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.1);
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ===== MAIN ===== */
+main {
+  padding: 80px 20px 120px;
+}
+
+section {
+  display: none;
+  animation: fade .4s ease;
+}
+
+section.active {
+  display: block;
+}
+
+/* ===== CARD STYLE ===== */
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* ===== HOME ===== */
+.profile {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.profile img {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  border: 3px solid rgba(255,255,255,0.4);
+}
+
+.profile h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.profile p {
+  font-size: 14px;
+  opacity: .85;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat {
+  text-align: center;
+  background: rgba(255,255,255,0.18);
+  padding: 15px;
+  border-radius: 16px;
+}
+
+.stat h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ===== SKILLS ===== */
+.skill {
+  margin-bottom: 18px;
+}
+
+.skill span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.bar {
+  height: 8px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.bar div {
+  height: 100%;
+  background: linear-gradient(90deg,#00f2fe,#4facfe);
+}
+
+/* ===== PROJECT ===== */
+.project img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+/* ===== CONTACT ===== */
+.contact-btn {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#00f2fe,#4facfe);
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-decoration: none;
+}
+
+/* ===== BOTTOM NAV ===== */
+nav {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  height: 60px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+
+nav button {
+  padding: 20px 100px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1.5px solid rgba(147, 126, 252, 0.4); /* BORDER */
+  color: #0ad4f3;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+nav button:hover {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+nav button.active {
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  border-color: transparent;
+  color: #0f172a;
+  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.45);
+}
+
+
+/* ===== ANIMATION ===== */
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px)}
+  to {opacity:1; transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Portfolio</h1>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="card">
+    <div class="profile">
+      <img src="WhatsApp Image 2026-01-03 at 08.41.30.jpeg">
+      <div>
+        <h2>Rakha zudhi naufal ismail</h2>
+        <p>pelajar & webdeveloper</p>
+      </div>
+    </div>
+
+    <p style="margin-top:15px;font-size:14px;opacity:.9">
+     saya adalah pelajar kelas 11 pplg di SMK maarif walisongo kajoran
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><h3>17</h3><p>Years</p></div>
+    <div class="stat"><h3>10+</h3><p>Projects</p></div>
+    <div class="stat"><h3>0</h3><p>Clients</p></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="card">
+    <h2>Skills</h2>
+
+    <div class="skill">
+      <span><p>UI / UX Design</p><p>85%</p></span>
+      <div class="bar"><div style="width:85%"></div></div>
+    </div>
+
+    <div class="skill">
+      <span><p>Frontend</p><p>78%</p></span>
+      <div class="bar"><div style="width:78%"></div></div>
+    </div>
+
+    <div class="skill">
+      <span><p>Strategy</p><p>65%</p></span>
+      <div class="bar"><div style="width:65%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="card project">
+    <img src="Screenshot 2026-01-03 101516.png">
+    <h3>E BOOK HTML</h3>
+    <p style="font-size:14px;opacity:.85">UI/UX • Mobile</p>
+  </div>
+
+  <div class="card project">
+    <img src="Screenshot 2026-01-03 101308.png">
+    <h3>belajar bikin web nonton anime</h3>
+    <p style="font-size:14px;opacity:.85">Frontend • Web</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="card">
+    <h2>Let’s Work Together</h2>
+    <p style="font-size:14px;opacity:.85;margin:10px 0 20px">
+      Punya project menarik? Hubungi saya 👋
+    </p>
+
+    <!-- INFO KONTAK (STATIS) -->
+    <a class="contact-btn" href="mailto:23rafirafi@gmail.com">Email Me</a>
+    <a class="contact-btn" href="tel:085866247020">Telepon</a>
+    <a class="contact-btn" href="https://instagram.com/rakhaaaaaa1_" target="_blank">Instagram</a>
+
+    
+    <form action="backend/contact.php" method="POST" style="margin-top:20px">
+      <input type="text" name="name" placeholder="Nama" required
+        style="width:100%;padding:12px;border-radius:12px;border:none;margin-bottom:10px">
+
+      <input type="email" name="email" placeholder="Email" required
+        style="width:100%;padding:12px;border-radius:12px;border:none;margin-bottom:10px">
+
+      <textarea name="massage" placeholder="Pesan"
+        style="width:100%;padding:12px;border-radius:12px;border:none;height:90px;margin-bottom:10px"></textarea>
+
+      <button type="submit"
+        style="width:100%;padding:14px;border:none;border-radius:14px;
+        background:linear-gradient(135deg,#22d3ee,#38bdf8);
+        font-weight:700;cursor:pointer">
+        Kirim Pesan
+      </button>
+    </form>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('projects')">Projects</button>
+  <button onclick="show('skills')">Skills</button>
+  <button onclick="show('contact')">Contact</button>
+</nav>
+
+<script>
+function show(id){
+  document.querySelectorAll('section').forEach(s=>{
+    s.classList.remove('active')
+  })
+  document.getElementById(id).classList.add('active')
+  window.scrollTo(0,0)
+}
+</script>
+<script>
+  function show(id){
+  // hilangkan active di semua section
+  document.querySelectorAll('section').forEach(s => {
+    s.classList.remove('active')
+  });
+  // tampilkan section yang dipilih
+  document.getElementById(id).classList.add('active');
+
+  
+  window.scrollTo(0,0);
+
+  // ===== HIGHLIGHT NAVBAR =====
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.querySelector(`nav button[onclick="show('${id}')"]`).classList.add('active'); 
+}
+</script>
+
+</body>
+</html>
